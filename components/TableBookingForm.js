@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input'
 import { Calendar, Download, Copy, Check } from 'lucide-react'
 import QRCode from 'qrcode'
 
-export const TableBookingForm = ({ onSuccess }) => {
+export const TableBookingForm = ({ onSuccess, cafeDetails }) => {
   const [formData, setFormData] = useState({
     date: '',
     time: '',
@@ -17,6 +17,10 @@ export const TableBookingForm = ({ onSuccess }) => {
     specialRequests: ''
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [bookingComplete, setBookingComplete] = useState(false)
+  const [qrCodeUrl, setQrCodeUrl] = useState('')
+  const [bookingId, setBookingId] = useState('')
+  const [copied, setCopied] = useState(false)
 
   const timeSlots = [
     '8:00 AM', '9:00 AM', '10:00 AM', '11:00 AM',
