@@ -453,7 +453,7 @@ const PinterestPin = ({ pin }) => {
                   <DialogTitle>Book Your Table</DialogTitle>
                   <DialogDescription>Reserve your perfect spot at CHAÎNE</DialogDescription>
                 </DialogHeader>
-                <TableBookingForm />
+                <TableBookingForm onSuccess={() => {}} />
               </DialogContent>
             </Dialog>
           )}
