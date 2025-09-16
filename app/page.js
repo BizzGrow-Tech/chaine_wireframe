@@ -277,11 +277,11 @@ const PinterestPin = ({ pin }) => {
         <h3 className="font-semibold text-sm mb-1 line-clamp-2">{pin.title}</h3>
         <p className="text-xs opacity-90 line-clamp-1">{pin.subtitle}</p>
         
-        {/* Save count */}
+        {/* Pin info */}
         <div className="flex items-center justify-between mt-2">
           <div className="flex items-center space-x-1 text-xs opacity-80">
             <Bookmark className="w-3 h-3" />
-            <span>{pin.saves.toLocaleString()} saves</span>
+            <span>{pin.saves.toLocaleString()} likes</span>
           </div>
           
           {/* Quick action based on type */}
