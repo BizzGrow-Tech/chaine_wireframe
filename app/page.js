@@ -303,17 +303,41 @@ const PinterestPin = ({ pin }) => {
                   <DialogTitle>Book Your Table</DialogTitle>
                   <DialogDescription>Reserve your perfect spot at CHAÎNE</DialogDescription>
                 </DialogHeader>
-                <div className="space-y-4">
-                  <Input type="date" />
-                  <Input type="time" />
-                  <Input type="number" placeholder="Guests" min="1" max="8" />
-                  <Button className="w-full">Confirm Booking</Button>
-                </div>
+                <TableBookingForm />
               </DialogContent>
             </Dialog>
           )}
+          {(pin.type === 'cafe' || pin.type === 'stats') && (
+            <Button 
+              size="sm" 
+              className="bg-green-500/80 hover:bg-green-600 text-white border-none text-xs px-3 py-1"
+              onClick={(e) => {
+                e.stopPropagation()
+                setShowBookingModal(true)
+              }}
+            >
+              <MapPin className="w-3 h-3 mr-1" />
+              Book Table
+            </Button>
+          )}
         </div>
       </div>
+
+      {/* Booking Modal for Cafe Pins */}
+      <Dialog open={showBookingModal} onOpenChange={setShowBookingModal}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center space-x-2">
+              <Coffee className="w-5 h-5 text-amber-600" />
+              <span>Book Your Table at CHAÎNE</span>
+            </DialogTitle>
+            <DialogDescription>
+              You loved "{pin.title}"? Reserve your spot to experience it in person!
+            </DialogDescription>
+          </DialogHeader>
+          <TableBookingForm onSuccess={() => setShowBookingModal(false)} />
+        </DialogContent>
+      </Dialog>
     </motion.div>
   )
 }
