@@ -225,9 +225,9 @@ const PinterestPin = ({ pin }) => {
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-80"></div>
       </div>
 
-      {/* Hover Actions - Top Right */}
+      {/* Hover Actions - Top Right for Cafe Pins */}
       <AnimatePresence>
-        {isHovered && (
+        {isHovered && (pin.type === 'cafe' || pin.type === 'booking' || pin.type === 'stats') && (
           <motion.div
             className="absolute top-3 right-3 flex space-x-2 z-20"
             initial={{ opacity: 0, scale: 0.8 }}
@@ -237,10 +237,14 @@ const PinterestPin = ({ pin }) => {
             <Button
               size="sm"
               variant="secondary"
-              className="bg-gray-900/80 hover:bg-gray-900 text-white border-none rounded-full px-4 text-sm font-medium"
-              onClick={handleSave}
+              className="bg-green-600/90 hover:bg-green-700 text-white border-none rounded-full px-4 text-sm font-medium"
+              onClick={(e) => {
+                e.stopPropagation()
+                setShowBookingModal(true)
+              }}
             >
-              {isSaved ? 'Saved' : 'Save'}
+              <MapPin className="w-3 h-3 mr-1" />
+              Book Table
             </Button>
           </motion.div>
         )}
