@@ -302,7 +302,7 @@ const PinterestPin = ({ pin }) => {
                   <DialogTitle>Book Your Table</DialogTitle>
                   <DialogDescription>Reserve your perfect spot at CHAÎNE</DialogDescription>
                 </DialogHeader>
-                <TableBookingForm onSuccess={() => {}} />
+                <TableBookingForm onSuccess={() => {}} cafeDetails={pin} />
               </DialogContent>
             </Dialog>
           )}
@@ -324,7 +324,7 @@ const PinterestPin = ({ pin }) => {
 
       {/* Booking Modal for Cafe Pins */}
       <Dialog open={showBookingModal} onOpenChange={setShowBookingModal}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center space-x-2">
               <Coffee className="w-5 h-5 text-amber-600" />
@@ -334,7 +334,10 @@ const PinterestPin = ({ pin }) => {
               You loved "{pin.title}"? Reserve your spot to experience it in person!
             </DialogDescription>
           </DialogHeader>
-          <TableBookingForm onSuccess={() => setShowBookingModal(false)} />
+          <TableBookingForm 
+            onSuccess={() => setShowBookingModal(false)} 
+            cafeDetails={pin}
+          />
         </DialogContent>
       </Dialog>
     </motion.div>
