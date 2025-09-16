@@ -6,102 +6,188 @@
 
 @layer base {
   :root {
-    /* Coffee-inspired color palette */
-    --cream-50: #fefcf3;
-    --cream-100: #fdf6e3;
-    --cream-200: #fbedc2;
-    --cream-300: #f8e0a0;
-    --beige-400: #f3d17d;
-    --beige-500: #e6c067;
-    --golden-600: #d4a942;
-    --coffee-700: #8b4513;
-    --coffee-800: #6b3410;
-    --coffee-900: #4a240b;
-    
-    --background: var(--cream-50);
-    --foreground: var(--coffee-900);
-    --card: var(--cream-100);
-    --card-foreground: var(--coffee-800);
-    --popover: var(--cream-50);
-    --popover-foreground: var(--coffee-900);
-    --primary: var(--coffee-700);
-    --primary-foreground: var(--cream-50);
-    --secondary: var(--beige-400);
-    --secondary-foreground: var(--coffee-800);
-    --muted: var(--cream-200);
-    --muted-foreground: var(--coffee-700);
-    --accent: var(--golden-600);
-    --accent-foreground: var(--coffee-900);
-    --destructive: #ef4444;
-    --destructive-foreground: var(--cream-50);
-    --border: var(--cream-300);
-    --input: var(--cream-100);
-    --ring: var(--coffee-700);
+    /* Pinterest-inspired color palette */
+    --background: 249 250 251;
+    --foreground: 17 24 39;
+    --card: 255 255 255;
+    --card-foreground: 55 65 81;
+    --popover: 255 255 255;
+    --popover-foreground: 17 24 39;
+    --primary: 239 68 68;
+    --primary-foreground: 255 255 255;
+    --secondary: 243 244 246;
+    --secondary-foreground: 55 65 81;
+    --muted: 243 244 246;
+    --muted-foreground: 107 114 128;
+    --accent: 251 191 36;
+    --accent-foreground: 17 24 39;
+    --destructive: 239 68 68;
+    --destructive-foreground: 255 255 255;
+    --border: 229 231 235;
+    --input: 243 244 246;
+    --ring: 239 68 68;
     --radius: 0.5rem;
   }
 }
 
 @layer components {
+  /* Pinterest-style masonry grid */
+  .masonry-grid {
+    column-count: 1;
+    column-gap: 1.5rem;
+  }
+  
+  @media (min-width: 640px) {
+    .masonry-grid {
+      column-count: 2;
+    }
+  }
+  
+  @media (min-width: 1024px) {
+    .masonry-grid {
+      column-count: 3;
+    }
+  }
+  
+  @media (min-width: 1280px) {
+    .masonry-grid {
+      column-count: 4;
+    }
+  }
+  
+  @media (min-width: 1536px) {
+    .masonry-grid {
+      column-count: 5;
+    }
+  }
+  
+  .masonry-item {
+    break-inside: avoid;
+    margin-bottom: 1.5rem;
+  }
+  
+  /* Custom scrollbar for Pinterest feel */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+  
+  /* Hover effects */
+  .pin-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .pin-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+  
+  /* Gradient overlays for better text readability */
+  .gradient-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.1) 25%,
+      rgba(0, 0, 0, 0.3) 50%,
+      rgba(0, 0, 0, 0.6) 100%
+    );
+  }
+  
+  /* Custom animations */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+  }
+  
+  /* Pinterest-style button animations */
+  .pinterest-button {
+    transition: all 0.2s ease;
+    transform: translateZ(0);
+  }
+  
+  .pinterest-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+  
+  .pinterest-button:active {
+    transform: translateY(0);
+  }
+  
+  /* Search input focus effect */
+  .search-input:focus {
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+  }
+  
+  /* Custom colors for coffee theme */
   .coffee-gradient {
-    background: linear-gradient(135deg, #8b4513 0%, #d4a942 50%, #f3d17d 100%);
+    background: linear-gradient(135deg, #8B4513 0%, #D2691E 50%, #F4A460 100%);
   }
   
-  .cream-gradient {
-    background: linear-gradient(135deg, #fefcf3 0%, #fdf6e3 50%, #fbedc2 100%);
+  .latte-gradient {
+    background: linear-gradient(135deg, #DEB887 0%, #F5DEB3 50%, #FFF8DC 100%);
   }
   
-  .golden-gradient {
-    background: linear-gradient(135deg, #d4a942 0%, #f3d17d 50%, #fbedc2 100%);
-  }
-  
-  .coffee-steam {
-    animation: steam 3s ease-in-out infinite;
-  }
-  
-  @keyframes steam {
-    0%, 100% { opacity: 0.6; transform: translateY(0) scale(1); }
-    50% { opacity: 0.8; transform: translateY(-10px) scale(1.05); }
-  }
-  
-  .float-animation {
-    animation: float 6s ease-in-out infinite;
-  }
-  
-  @keyframes float {
-    0%, 100% { transform: translateY(0px) rotate(0deg); }
-    33% { transform: translateY(-10px) rotate(1deg); }
-    66% { transform: translateY(-5px) rotate(-1deg); }
-  }
-  
-  .cup-fly {
-    animation: cupFly 2s ease-out forwards;
-  }
-  
-  @keyframes cupFly {
-    0% { 
-      opacity: 1; 
-      transform: translateX(0) translateY(0) scale(1) rotate(0deg); 
-    }
-    100% { 
-      opacity: 0; 
-      transform: translateX(100px) translateY(-100px) scale(0.3) rotate(360deg); 
-    }
-  }
-  
-  .card-hover {
-    transition: all 0.3s ease;
-  }
-  
-  .card-hover:hover {
-    transform: translateY(-8px) rotateX(2deg);
-    box-shadow: 0 25px 50px -12px rgba(139, 69, 19, 0.25);
+  .espresso-gradient {
+    background: linear-gradient(135deg, #654321 0%, #8B4513 50%, #A0522D 100%);
   }
 }
 
 body {
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: rgb(249 250 251);
 }
 
 .font-display {
-  font-family: var(--font-playfair), serif;
+  font-family: 'Playfair Display', serif;
+}
+
+/* Ensure images load smoothly */
+img {
+  transition: opacity 0.3s ease;
+}
+
+img[loading="lazy"] {
+  opacity: 0;
+}
+
+img[loading="lazy"].loaded {
+  opacity: 1;
+}
+
+/* Pinterest-style card shadows */
+.card-shadow {
+  box-shadow: 
+    0 1px 3px 0 rgba(0, 0, 0, 0.1),
+    0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.card-shadow:hover {
+  box-shadow: 
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }
