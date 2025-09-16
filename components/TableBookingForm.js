@@ -3,7 +3,8 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Calendar } from 'lucide-react'
+import { Calendar, Download, Copy, Check } from 'lucide-react'
+import QRCode from 'qrcode'
 
 export const TableBookingForm = ({ onSuccess }) => {
   const [formData, setFormData] = useState({
