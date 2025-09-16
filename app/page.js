@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
@@ -26,186 +26,209 @@ import {
   TrendingUp,
   Award,
   Timer,
-  DollarSign
+  DollarSign,
+  Download
 } from 'lucide-react'
 
-// Pinterest-style data structure
+// Pinterest-style pins with authentic portrait dimensions and varied heights
 const pinterestPins = [
-  // Subscription Plans
   {
     id: 1,
     type: 'subscription',
-    title: 'Starter Plan',
-    subtitle: '10 Cups Monthly',
-    price: '$29',
+    title: 'Starter Plan - $29',
+    subtitle: '10 Premium Cups Monthly',
     image: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwxfHxjb2ZmZWUlMjBsYXR0ZSUyMGFydHxlbnwwfHx8fDE3NTgwMDE1MjR8MA&ixlib=rb-4.1.0&q=85',
-    height: 'h-72',
-    gradient: 'from-amber-400 to-orange-500',
-    features: ['Any size', 'Skip anytime', 'Mobile app'],
-    popular: false
+    height: 320,
+    saves: 1247,
+    type: 'plan'
   },
   {
     id: 2,
-    type: 'cafe-photo',
-    title: 'Cozy Corner',
-    subtitle: 'Perfect for reading',
+    type: 'cafe',
+    title: 'Cozy Reading Corner',
+    subtitle: 'Perfect morning vibes',
     image: 'https://images.unsplash.com/photo-1648462908676-8305f0eff8e0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwxfHxjYWZlJTIwaW50ZXJpb3J8ZW58MHx8fHwxNzU4MDAxNTMwfDA&ixlib=rb-4.1.0&q=85',
-    height: 'h-96',
-    likes: 247,
-    saves: 89
+    height: 400,
+    saves: 892
   },
   {
     id: 3,
-    type: 'subscription',
-    title: 'Regular Plan',
-    subtitle: '20 Cups Monthly',
-    price: '$49',
+    type: 'latte',
+    title: 'Perfect Latte Art',
+    subtitle: 'Rosetta by our master barista',
     image: 'https://images.unsplash.com/photo-1529892485617-25f63cd7b1e9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwyfHxjb2ZmZWUlMjBsYXR0ZSUyMGFydHxlbnwwfHx8fDE3NTgwMDE1MjR8MA&ixlib=rb-4.1.0&q=85',
-    height: 'h-80',
-    gradient: 'from-orange-400 to-red-500',
-    features: ['Any size + extras', 'Priority service', 'Free pastry weekly'],
-    popular: true
+    height: 280,
+    saves: 2341
   },
   {
     id: 4,
-    type: 'booking',
-    title: 'Book Your Table',
-    subtitle: 'Reserve your perfect spot',
+    type: 'subscription',
+    title: 'Regular Plan - $49',
+    subtitle: '20 Cups + Free Weekly Pastry',
     image: 'https://images.unsplash.com/photo-1567880905822-56f8e06fe630?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwyfHxjYWZlJTIwaW50ZXJpb3J8ZW58MHx8fHwxNzU4MDAxNTMwfDA&ixlib=rb-4.1.0&q=85',
-    height: 'h-64',
-    gradient: 'from-green-400 to-blue-500',
-    cta: 'Book Now'
+    height: 360,
+    saves: 1876,
+    popular: true,
+    type: 'plan'
   },
   {
     id: 5,
-    type: 'latte-art',
-    title: 'Rosetta Perfection',
-    subtitle: 'Crafted by our baristas',
+    type: 'latte',
+    title: 'Heart Latte Art',
+    subtitle: 'Made with love',
     image: 'https://images.unsplash.com/photo-1680489809506-d8def0e1631f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwzfHxjb2ZmZWUlMjBsYXR0ZSUyMGFydHxlbnwwfHx8fDE3NTgwMDE1MjR8MA&ixlib=rb-4.1.0&q=85',
-    height: 'h-72',
-    likes: 1243,
-    saves: 456
+    height: 340,
+    saves: 1654
   },
   {
     id: 6,
-    type: 'subscription',
-    title: 'Pro Plan',
-    subtitle: '30 Cups Monthly',
-    price: '$69',
-    image: 'https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg',
-    height: 'h-84',
-    gradient: 'from-purple-400 to-pink-500',
-    features: ['VIP priority', 'Free pastry daily', 'Exclusive events'],
-    popular: false
+    type: 'booking',
+    title: 'Book Your Perfect Table',
+    subtitle: 'Reserve now for best spots',
+    image: 'https://images.unsplash.com/photo-1521017432531-fbd92d768814?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwzfHxjYWZlJTIwaW50ZXJpb3J8ZW58MHx8fHwxNzU4MDAxNTMwfDA&ixlib=rb-4.1.0&q=85',
+    height: 300,
+    saves: 567,
+    cta: true
   },
   {
     id: 7,
-    type: 'stats',
-    title: '12,847 Cups Served',
-    subtitle: 'This month',
-    height: 'h-48',
-    gradient: 'from-yellow-400 to-orange-500',
-    stats: [
-      { label: "Today's cups", value: '247' },
-      { label: 'Active subscribers', value: '1,247' },
-      { label: 'Happiness rate', value: '98%' }
-    ]
+    type: 'subscription',
+    title: 'Pro Plan - $69',
+    subtitle: '30 Cups + VIP Treatment',
+    image: 'https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg',
+    height: 380,
+    saves: 1432,
+    type: 'plan'
   },
   {
     id: 8,
-    type: 'cafe-photo',
-    title: 'Evening Vibes',
-    subtitle: 'Perfect for dates',
-    image: 'https://images.unsplash.com/photo-1521017432531-fbd92d768814?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwzfHxjYWZlJTIwaW50ZXJpb3J8ZW58MHx8fHwxNzU4MDAxNTMwfDA&ixlib=rb-4.1.0&q=85',
-    height: 'h-80',
-    likes: 892,
-    saves: 234
+    type: 'cafe',
+    title: 'Industrial Chic Interior',
+    subtitle: 'Modern meets cozy',
+    image: 'https://images.pexels.com/photos/1307698/pexels-photo-1307698.jpeg',
+    height: 420,
+    saves: 743
   },
   {
     id: 9,
-    type: 'recipe',
-    title: 'Perfect Cappuccino',
-    subtitle: 'Learn the art',
-    height: 'h-64',
-    gradient: 'from-brown-400 to-amber-600',
-    steps: ['Grind beans', 'Steam milk', 'Perfect foam', 'Enjoy!']
+    type: 'latte',
+    title: 'Multiple Latte Arts',
+    subtitle: 'Variety of our signature designs',
+    image: 'https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg',
+    height: 260,
+    saves: 1923
   },
   {
     id: 10,
     type: 'offer',
     title: '20% Off First Month',
-    subtitle: 'New subscribers only',
-    height: 'h-56',
-    gradient: 'from-red-400 to-pink-500',
-    code: 'WELCOME20'
+    subtitle: 'WELCOME20 - New subscribers',
+    image: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwxfHxjb2ZmZWUlMjBsYXR0ZSUyMGFydHxlbnwwfHx8fDE3NTgwMDE1MjR8MA&ixlib=rb-4.1.0&q=85',
+    height: 240,
+    saves: 2156,
+    offer: true
   },
   {
     id: 11,
-    type: 'cafe-photo',
-    title: 'Barista at Work',
-    subtitle: 'Crafting your perfect cup',
-    image: 'https://images.pexels.com/photos/1307698/pexels-photo-1307698.jpeg',
-    height: 'h-88',
-    likes: 567,
-    saves: 123
+    type: 'recipe',
+    title: 'Perfect Cappuccino Recipe',
+    subtitle: 'Step by step guide',
+    image: 'https://images.unsplash.com/photo-1529892485617-25f63cd7b1e9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwyfHxjb2ZmZWUlMjBsYXR0ZSUyMGFydHxlbnwwfHx8fDE3NTgwMDE1MjR8MA&ixlib=rb-4.1.0&q=85',
+    height: 350,
+    saves: 3214
   },
   {
     id: 12,
+    type: 'stats',
+    title: '12,847 Cups Served This Month',
+    subtitle: '98% Customer Satisfaction',
+    image: 'https://images.unsplash.com/photo-1648462908676-8305f0eff8e0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwxfHxjYWZlJTIwaW50ZXJpb3J8ZW58MHx8fHwxNzU4MDAxNTMwfDA&ixlib=rb-4.1.0&q=85',
+    height: 280,
+    saves: 1567
+  },
+  {
+    id: 13,
     type: 'menu',
-    title: 'Today\'s Special',
-    subtitle: 'Caramel Macchiato',
-    height: 'h-60',
-    gradient: 'from-amber-400 to-yellow-500',
-    price: '$5.50',
-    description: 'Rich espresso with vanilla and caramel'
+    title: 'Caramel Macchiato Special',
+    subtitle: '$5.50 - Today only',
+    image: 'https://images.unsplash.com/photo-1680489809506-d8def0e1631f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwzfHxjb2ZmZWUlMjBsYXR0ZSUyMGFydHxlbnwwfHx8fDE3NTgwMDE1MjR8MA&ixlib=rb-4.1.0&q=85',
+    height: 320,
+    saves: 892
+  },
+  {
+    id: 14,
+    type: 'cafe',
+    title: 'Sunset Coffee Hour',
+    subtitle: 'Golden hour vibes',
+    image: 'https://images.unsplash.com/photo-1567880905822-56f8e06fe630?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwyfHxjYWZlJTIwaW50ZXJpb3J8ZW58MHx8fHwxNzU4MDAxNTMwfDA&ixlib=rb-4.1.0&q=85',
+    height: 400,
+    saves: 1234
+  },
+  {
+    id: 15,
+    type: 'latte',
+    title: 'Swan Latte Art',
+    subtitle: 'Advanced barista technique',
+    image: 'https://images.pexels.com/photos/1307698/pexels-photo-1307698.jpeg',
+    height: 360,
+    saves: 2876
   }
 ]
 
-// Pin Component
-const PinterestPin = ({ pin, onSave, onLike }) => {
+// Pinterest Pin Component
+const PinterestPin = ({ pin }) => {
   const [isHovered, setIsHovered] = useState(false)
-  const [isLiked, setIsLiked] = useState(false)
   const [isSaved, setIsSaved] = useState(false)
+  const [imageLoaded, setImageLoaded] = useState(false)
 
-  const handleLike = () => {
-    setIsLiked(!isLiked)
-    onLike(pin.id)
+  const handleSave = (e) => {
+    e.stopPropagation()
+    setIsSaved(!isSaved)
   }
 
-  const handleSave = () => {
-    setIsSaved(!isSaved)
-    onSave(pin.id)
+  const handlePinClick = () => {
+    console.log('Pin clicked:', pin.title)
   }
 
   return (
     <motion.div
-      className={`relative ${pin.height} rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer group`}
+      className="pinterest-pin relative overflow-hidden rounded-2xl cursor-pointer group mb-4"
+      style={{ height: `${pin.height}px` }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      whileHover={{ y: -8 }}
+      onClick={handlePinClick}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
+      whileHover={{ scale: 1.02 }}
     >
-      {/* Background Image or Gradient */}
-      {pin.image ? (
-        <div className="absolute inset-0">
-          <img 
-            src={pin.image} 
-            alt={pin.title}
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-        </div>
-      ) : (
-        <div className={`absolute inset-0 bg-gradient-to-br ${pin.gradient}`}></div>
-      )}
+      {/* Main Image */}
+      <div className="relative w-full h-full">
+        <img 
+          src={pin.image} 
+          alt={pin.title}
+          className={`w-full h-full object-cover transition-all duration-500 ${
+            imageLoaded ? 'opacity-100' : 'opacity-0'
+          }`}
+          onLoad={() => setImageLoaded(true)}
+        />
+        
+        {/* Loading placeholder */}
+        {!imageLoaded && (
+          <div className="absolute inset-0 bg-gray-200 animate-pulse flex items-center justify-center">
+            <Coffee className="w-8 h-8 text-gray-400" />
+          </div>
+        )}
 
-      {/* Hover Actions */}
+        {/* Dark overlay for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-80"></div>
+      </div>
+
+      {/* Hover Actions - Top Right */}
       <AnimatePresence>
         {isHovered && (
           <motion.div
-            className="absolute top-4 right-4 flex space-x-2"
+            className="absolute top-3 right-3 flex space-x-2 z-20"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
@@ -213,162 +236,121 @@ const PinterestPin = ({ pin, onSave, onLike }) => {
             <Button
               size="sm"
               variant="secondary"
-              className="bg-white/90 hover:bg-white text-gray-800 rounded-full p-2"
+              className="bg-gray-900/80 hover:bg-gray-900 text-white border-none rounded-full px-4 text-sm font-medium"
               onClick={handleSave}
             >
-              <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-current' : ''}`} />
-            </Button>
-            <Button
-              size="sm"
-              variant="secondary"
-              className="bg-red-500 hover:bg-red-600 text-white rounded-full px-4"
-              onClick={handleSave}
-            >
-              Save
+              {isSaved ? 'Saved' : 'Save'}
             </Button>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Content */}
-      <div className="absolute inset-0 p-4 flex flex-col justify-end text-white">
-        {/* Popular Badge */}
+      {/* Badges */}
+      <div className="absolute top-3 left-3 flex flex-col space-y-2 z-10">
         {pin.popular && (
-          <Badge className="absolute top-4 left-4 bg-yellow-500 text-yellow-900">
+          <Badge className="bg-yellow-500 text-yellow-900 border-none text-xs px-2 py-1">
             <Star className="w-3 h-3 mr-1" />
             Popular
           </Badge>
         )}
+        {pin.offer && (
+          <Badge className="bg-red-500 text-white border-none text-xs px-2 py-1">
+            <Sparkles className="w-3 h-3 mr-1" />
+            Offer
+          </Badge>
+        )}
+        {pin.cta && (
+          <Badge className="bg-green-500 text-white border-none text-xs px-2 py-1">
+            <MapPin className="w-3 h-3 mr-1" />
+            Book
+          </Badge>
+        )}
+      </div>
 
-        {/* Pin Type Specific Content */}
-        {pin.type === 'subscription' && (
-          <div className="space-y-2">
-            <div className="text-2xl font-bold">{pin.price}</div>
-            <h3 className="text-xl font-semibold">{pin.title}</h3>
-            <p className="text-sm opacity-90">{pin.subtitle}</p>
-            <div className="space-y-1">
-              {pin.features.map((feature, idx) => (
-                <div key={idx} className="text-xs opacity-80 flex items-center">
-                  <Coffee className="w-3 h-3 mr-1" />
-                  {feature}
-                </div>
-              ))}
-            </div>
-            <Button className="w-full bg-white text-gray-800 hover:bg-gray-100 mt-2">
+      {/* Bottom Content */}
+      <div className="absolute bottom-0 left-0 right-0 p-4 text-white z-10">
+        <h3 className="font-semibold text-sm mb-1 line-clamp-2">{pin.title}</h3>
+        <p className="text-xs opacity-90 line-clamp-1">{pin.subtitle}</p>
+        
+        {/* Save count */}
+        <div className="flex items-center justify-between mt-2">
+          <div className="flex items-center space-x-1 text-xs opacity-80">
+            <Bookmark className="w-3 h-3" />
+            <span>{pin.saves.toLocaleString()} saves</span>
+          </div>
+          
+          {/* Quick action based on type */}
+          {pin.type === 'plan' && (
+            <Button size="sm" className="bg-white/20 hover:bg-white/30 text-white border-none text-xs px-3 py-1">
               Choose Plan
             </Button>
-          </div>
-        )}
-
-        {pin.type === 'booking' && (
-          <div className="space-y-2">
-            <h3 className="text-xl font-semibold">{pin.title}</h3>
-            <p className="text-sm opacity-90">{pin.subtitle}</p>
+          )}
+          {pin.cta && (
             <Dialog>
               <DialogTrigger asChild>
-                <Button className="w-full bg-white text-gray-800 hover:bg-gray-100">
-                  <MapPin className="w-4 h-4 mr-2" />
-                  {pin.cta}
+                <Button size="sm" className="bg-white/20 hover:bg-white/30 text-white border-none text-xs px-3 py-1">
+                  Book Now
                 </Button>
               </DialogTrigger>
               <DialogContent>
                 <DialogHeader>
                   <DialogTitle>Book Your Table</DialogTitle>
-                  <DialogDescription>Choose your perfect dining time</DialogDescription>
+                  <DialogDescription>Reserve your perfect spot at CHAÎNE</DialogDescription>
                 </DialogHeader>
                 <div className="space-y-4">
-                  <Input type="date" placeholder="Select date" />
-                  <Input type="time" placeholder="Select time" />
-                  <Input type="number" placeholder="Number of guests" min="1" max="8" />
+                  <Input type="date" />
+                  <Input type="time" />
+                  <Input type="number" placeholder="Guests" min="1" max="8" />
                   <Button className="w-full">Confirm Booking</Button>
                 </div>
               </DialogContent>
             </Dialog>
-          </div>
-        )}
-
-        {pin.type === 'stats' && (
-          <div className="space-y-2">
-            <div className="text-3xl font-bold">{pin.title}</div>
-            <p className="text-sm opacity-90">{pin.subtitle}</p>
-            <div className="grid grid-cols-3 gap-2 mt-4">
-              {pin.stats.map((stat, idx) => (
-                <div key={idx} className="text-center bg-white/20 rounded-lg p-2">
-                  <div className="font-bold text-sm">{stat.value}</div>
-                  <div className="text-xs opacity-80">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {pin.type === 'recipe' && (
-          <div className="space-y-2">
-            <h3 className="text-xl font-semibold">{pin.title}</h3>
-            <p className="text-sm opacity-90">{pin.subtitle}</p>
-            <div className="space-y-1">
-              {pin.steps.map((step, idx) => (
-                <div key={idx} className="text-xs opacity-80 flex items-center">
-                  <span className="w-4 h-4 bg-white/20 rounded-full flex items-center justify-center text-xs mr-2">
-                    {idx + 1}
-                  </span>
-                  {step}
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {pin.type === 'offer' && (
-          <div className="space-y-2">
-            <h3 className="text-xl font-semibold">{pin.title}</h3>
-            <p className="text-sm opacity-90">{pin.subtitle}</p>
-            <div className="bg-white/20 rounded-lg p-2 text-center">
-              <div className="text-xs opacity-80">Use code</div>
-              <div className="font-mono font-bold">{pin.code}</div>
-            </div>
-            <Button className="w-full bg-white text-gray-800 hover:bg-gray-100">
-              Claim Offer
-            </Button>
-          </div>
-        )}
-
-        {pin.type === 'menu' && (
-          <div className="space-y-2">
-            <h3 className="text-xl font-semibold">{pin.title}</h3>
-            <p className="text-sm opacity-90">{pin.subtitle}</p>
-            <div className="text-2xl font-bold">{pin.price}</div>
-            <p className="text-xs opacity-80">{pin.description}</p>
-            <Button className="w-full bg-white text-gray-800 hover:bg-gray-100">
-              <Plus className="w-4 h-4 mr-2" />
-              Add to Order
-            </Button>
-          </div>
-        )}
-
-        {(pin.type === 'cafe-photo' || pin.type === 'latte-art') && (
-          <div className="space-y-2">
-            <h3 className="text-lg font-semibold">{pin.title}</h3>
-            <p className="text-sm opacity-90">{pin.subtitle}</p>
-            {pin.likes && (
-              <div className="flex items-center space-x-4 text-sm">
-                <button 
-                  onClick={handleLike}
-                  className="flex items-center space-x-1 opacity-80 hover:opacity-100"
-                >
-                  <Heart className={`w-4 h-4 ${isLiked ? 'fill-current text-red-500' : ''}`} />
-                  <span>{pin.likes + (isLiked ? 1 : 0)}</span>
-                </button>
-                <div className="flex items-center space-x-1 opacity-80">
-                  <Bookmark className="w-4 h-4" />
-                  <span>{pin.saves}</span>
-                </div>
-              </div>
-            )}
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </motion.div>
+  )
+}
+
+// Masonry Layout Component
+const MasonryLayout = ({ pins }) => {
+  const [columns, setColumns] = useState(4)
+
+  useEffect(() => {
+    const updateColumns = () => {
+      const width = window.innerWidth
+      if (width < 640) setColumns(2)       // Mobile: 2 columns
+      else if (width < 1024) setColumns(3) // Tablet: 3 columns  
+      else if (width < 1280) setColumns(4) // Desktop: 4 columns
+      else setColumns(5)                   // Large: 5 columns
+    }
+
+    updateColumns()
+    window.addEventListener('resize', updateColumns)
+    return () => window.removeEventListener('resize', updateColumns)
+  }, [])
+
+  // Distribute pins across columns
+  const columnPins = Array.from({ length: columns }, () => [])
+  const columnHeights = Array.from({ length: columns }, () => 0)
+
+  pins.forEach(pin => {
+    // Find column with minimum height
+    const minHeightIndex = columnHeights.indexOf(Math.min(...columnHeights))
+    columnPins[minHeightIndex].push(pin)
+    columnHeights[minHeightIndex] += pin.height + 16 // Add gap
+  })
+
+  return (
+    <div className="flex gap-4">
+      {columnPins.map((columnPin, columnIndex) => (
+        <div key={columnIndex} className="flex-1">
+          {columnPin.map(pin => (
+            <PinterestPin key={pin.id} pin={pin} />
+          ))}
+        </div>
+      ))}
+    </div>
   )
 }
 
@@ -378,12 +360,12 @@ export default function App() {
   const [activeFilter, setActiveFilter] = useState('all')
 
   const filters = [
-    { id: 'all', label: 'All', icon: Coffee },
-    { id: 'subscription', label: 'Plans', icon: DollarSign },
-    { id: 'booking', label: 'Booking', icon: Calendar },
-    { id: 'cafe-photo', label: 'Photos', icon: Camera },
-    { id: 'recipe', label: 'Recipes', icon: Timer },
-    { id: 'offer', label: 'Offers', icon: Award }
+    { id: 'all', label: 'All' },
+    { id: 'plan', label: 'Plans' },
+    { id: 'cafe', label: 'Cafe' },
+    { id: 'latte', label: 'Latte Art' },
+    { id: 'booking', label: 'Booking' },
+    { id: 'recipe', label: 'Recipes' }
   ]
 
   useEffect(() => {
@@ -403,103 +385,89 @@ export default function App() {
     setFilteredPins(filtered)
   }, [searchQuery, activeFilter])
 
-  const handleSave = (pinId) => {
-    console.log('Saved pin:', pinId)
-  }
-
-  const handleLike = (pinId) => {
-    console.log('Liked pin:', pinId)
-  }
-
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Pinterest-style Header */}
-      <header className="sticky top-0 z-50 bg-white shadow-md">
-        <div className="container mx-auto px-4 py-3">
+    <div className="min-h-screen bg-white">
+      {/* Pinterest Header */}
+      <header className="sticky top-0 z-50 bg-white border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 py-3">
           <div className="flex items-center justify-between">
             {/* Logo */}
-            <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-gradient-to-br from-amber-400 to-red-500 rounded-full flex items-center justify-center">
-                <Coffee className="w-5 h-5 text-white" />
+            <div className="flex items-center space-x-8">
+              <div className="flex items-center space-x-2">
+                <div className="w-8 h-8 bg-gradient-to-br from-red-500 to-red-600 rounded-full flex items-center justify-center">
+                  <Coffee className="w-5 h-5 text-white" />
+                </div>
+                <span className="text-xl font-bold text-gray-900">CHAÎNE</span>
               </div>
-              <span className="text-xl font-bold text-gray-800">CHAÎNE</span>
+              
+              <nav className="hidden md:flex space-x-6">
+                <a href="#" className="text-gray-900 font-medium">Home</a>
+                <a href="#" className="text-gray-600 hover:text-gray-900">Today</a>
+                <a href="#" className="text-gray-600 hover:text-gray-900">Create</a>
+              </nav>
             </div>
 
             {/* Search Bar */}
             <div className="flex-1 max-w-2xl mx-8">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
                 <Input
-                  placeholder="Search coffee, plans, recipes..."
+                  placeholder="Search for coffee plans, recipes, cafe photos..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-10 bg-gray-100 border-none rounded-full"
+                  className="pl-12 bg-gray-100 border-none rounded-full h-12 text-gray-900 placeholder-gray-500"
                 />
               </div>
             </div>
 
-            {/* Actions */}
-            <div className="flex items-center space-x-4">
-              <Button variant="ghost" size="sm">
-                <Users className="w-5 h-5" />
-              </Button>
-              <Button variant="ghost" size="sm">
+            {/* Profile Actions */}
+            <div className="flex items-center space-x-3">
+              <Button variant="ghost" size="sm" className="rounded-full">
                 <Heart className="w-5 h-5" />
               </Button>
-              <div className="w-8 h-8 bg-gradient-to-br from-amber-400 to-red-500 rounded-full"></div>
+              <Button variant="ghost" size="sm" className="rounded-full">
+                <Users className="w-5 h-5" />
+              </Button>
+              <div className="w-8 h-8 bg-gradient-to-br from-amber-400 to-orange-500 rounded-full cursor-pointer"></div>
             </div>
           </div>
 
-          {/* Filter Tabs */}
+          {/* Filter Pills */}
           <div className="flex space-x-2 mt-4 overflow-x-auto pb-2">
-            {filters.map(filter => {
-              const Icon = filter.icon
-              return (
-                <button
-                  key={filter.id}
-                  onClick={() => setActiveFilter(filter.id)}
-                  className={`flex items-center space-x-2 px-4 py-2 rounded-full whitespace-nowrap transition-all ${
-                    activeFilter === filter.id
-                      ? 'bg-gray-900 text-white'
-                      : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-                  }`}
-                >
-                  <Icon className="w-4 h-4" />
-                  <span className="text-sm font-medium">{filter.label}</span>
-                </button>
-              )
-            })}
+            {filters.map(filter => (
+              <button
+                key={filter.id}
+                onClick={() => setActiveFilter(filter.id)}
+                className={`px-4 py-2 rounded-full whitespace-nowrap text-sm font-medium transition-all ${
+                  activeFilter === filter.id
+                    ? 'bg-gray-900 text-white'
+                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                }`}
+              >
+                {filter.label}
+              </button>
+            ))}
           </div>
         </div>
       </header>
 
       {/* Pinterest Masonry Grid */}
-      <main className="container mx-auto px-4 py-8">
-        <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 2xl:columns-5 gap-6 space-y-6">
-          {filteredPins.map(pin => (
-            <div key={pin.id} className="break-inside-avoid">
-              <PinterestPin 
-                pin={pin} 
-                onSave={handleSave}
-                onLike={handleLike}
-              />
-            </div>
-          ))}
-        </div>
-
-        {filteredPins.length === 0 && (
+      <main className="max-w-7xl mx-auto px-4 py-6">
+        {filteredPins.length > 0 ? (
+          <MasonryLayout pins={filteredPins} />
+        ) : (
           <div className="text-center py-20">
             <Coffee className="w-16 h-16 text-gray-400 mx-auto mb-4" />
             <h3 className="text-xl font-semibold text-gray-600 mb-2">No pins found</h3>
-            <p className="text-gray-500">Try adjusting your search or filter</p>
+            <p className="text-gray-500">Try different search terms or filters</p>
           </div>
         )}
       </main>
 
-      {/* Floating Action Button */}
+      {/* Floating Create Button */}
       <div className="fixed bottom-8 right-8">
-        <Button className="rounded-full w-14 h-14 bg-gradient-to-br from-amber-400 to-red-500 hover:from-amber-500 hover:to-red-600 shadow-2xl">
-          <Plus className="w-6 h-6" />
+        <Button className="rounded-full w-14 h-14 bg-red-600 hover:bg-red-700 shadow-2xl">
+          <Plus className="w-6 h-6 text-white" />
         </Button>
       </div>
     </div>
