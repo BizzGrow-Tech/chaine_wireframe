@@ -35,10 +35,70 @@ export const TableBookingForm = ({ onSuccess, cafeDetails }) => {
     // Simulate booking API call
     await new Promise(resolve => setTimeout(resolve, 1500))
     
-    alert(`🎉 Table booked successfully!\n\nDetails:\n• Date: ${formData.date}\n• Time: ${formData.time}\n• Guests: ${formData.guests}\n• Name: ${formData.name}\n\nWe'll send a confirmation to ${formData.email}`)
+    // Generate booking ID
+    const newBookingId = `CHAINE-${Date.now().toString().slice(-6)}`
+    setBookingId(newBookingId)
     
-    setIsSubmitting(false)
-    if (onSuccess) onSuccess()
+    // Create QR code data with booking information
+    const qrData = JSON.stringify({
+      bookingId: newBookingId,
+      restaurantName: 'CHAÎNE Cafe',
+      customerName: formData.name,
+      date: formData.date,
+      time: formData.time,
+      guests: formData.guests,
+      email: formData.email,
+      cafe: cafeDetails?.title || 'CHAÎNE Cafe',
+      timestamp: new Date().toISOString()
+    })
+    
+    try {
+      // Generate QR code
+      const qrUrl = await QRCode.toDataURL(qrData, {
+        width: 300,
+        margin: 2,
+        color: {
+          dark: '#000000',
+          light: '#FFFFFF'
+        }
+      })
+      
+      setQrCodeUrl(qrUrl)
+      setBookingComplete(true)
+      setIsSubmitting(false)
+    } catch (error) {
+      console.error('QR Code generation failed:', error)
+      setIsSubmitting(false)
+      alert('Booking successful but QR code generation failed. Please contact support.')
+    }
+  }
+
+  const handleCopyBookingId = () => {
+    navigator.clipboard.writeText(bookingId)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+
+  const handleDownloadQR = () => {
+    const link = document.createElement('a')
+    link.download = `chaine-booking-${bookingId}.png`
+    link.href = qrCodeUrl
+    link.click()
+  }
+
+  const handleNewBooking = () => {
+    setBookingComplete(false)
+    setFormData({
+      date: '',
+      time: '',
+      guests: 2,
+      name: '',
+      email: '',
+      phone: '',
+      specialRequests: ''
+    })
+    setQrCodeUrl('')
+    setBookingId('')
   }
 
   const handleChange = (field, value) => {
