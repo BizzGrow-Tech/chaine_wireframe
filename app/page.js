@@ -180,6 +180,7 @@ const PinterestPin = ({ pin }) => {
   const [isHovered, setIsHovered] = useState(false)
   const [isSaved, setIsSaved] = useState(false)
   const [imageLoaded, setImageLoaded] = useState(false)
+  const [showBookingModal, setShowBookingModal] = useState(false)
 
   const handleSave = (e) => {
     e.stopPropagation()
@@ -187,7 +188,12 @@ const PinterestPin = ({ pin }) => {
   }
 
   const handlePinClick = () => {
-    console.log('Pin clicked:', pin.title)
+    // If it's a cafe-related pin, show booking modal
+    if (pin.type === 'cafe' || pin.type === 'booking' || pin.type === 'stats') {
+      setShowBookingModal(true)
+    } else {
+      console.log('Pin clicked:', pin.title)
+    }
   }
 
   return (
